@@ -1,0 +1,330 @@
+.exams-performance-card {
+    .card-header {
+        margin-bottom: 20px;
+
+        h2 {
+            margin: 0 0 6px 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a2b4b;
+        }
+
+        .legend {
+            display: flex;
+            gap: 16px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #475569;
+
+            .legend-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .legend-color {
+                width: 12px;
+                height: 12px;
+                border-radius: 3px;
+
+                &.max-marks {
+                    background: #3dd598; // Mint green
+                }
+
+                &.marks-obt {
+                    background: #fdb022; // Orange
+                }
+            }
+        }
+    }
+
+    .graphs-row {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+        margin-bottom: 24px;
+        text-align: center;
+
+        .graph-item {
+            .exam-bars {
+                display: flex;
+                justify-content: center;
+                align-items: flex-end;
+                height: 85px;
+                margin-bottom: 8px;
+                background: #f8fbfb;
+                border-radius: 12px;
+                padding: 10px;
+
+                .bar-container {
+                    display: flex;
+                    gap: 6px;
+                    align-items: flex-end;
+                    height: 100%;
+
+                    .bar {
+                        width: 12px;
+                        border-radius: 6px 6px 0 0;
+                        transition: all 0.3s ease;
+                        position: relative;
+                        cursor: pointer;
+
+                        &.max-bar {
+                            background: #3dd598;
+                        }
+
+                        &.obt-bar {
+                            background: #fdb022;
+                        }
+
+                        &:hover {
+                            opacity: 0.8;
+
+                            .marks-tooltip {
+                                visibility: visible;
+                                opacity: 1;
+                                transform: translateX(-50%) translateY(-5px);
+                            }
+                        }
+
+                        .marks-tooltip {
+                            visibility: hidden;
+                            position: absolute;
+                            bottom: 100%;
+                            left: 50%;
+                            transform: translateX(-50%) translateY(0);
+                            background: #1e293b;
+                            color: white;
+                            padding: 4px 8px;
+                            border-radius: 4px;
+                            font-size: 10px;
+                            white-space: nowrap;
+                            opacity: 0;
+                            transition: all 0.2s ease;
+                            z-index: 10;
+                            pointer-events: none;
+
+                            &:after {
+                                content: '';
+                                position: absolute;
+                                top: 100%;
+                                left: 50%;
+                                margin-left: -4px;
+                                border-width: 4px;
+                                border-style: solid;
+                                border-color: #1e293b transparent transparent transparent;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .exam-label {
+                font-size: 11px;
+                color: #64748b;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .badges-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 20px;
+        row-gap: 12px;
+
+        .badge-item {
+            .score-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 6px 0;
+                border-bottom: 1px solid transparent; // spacing
+
+                .icon-box {
+                    width: 38px;
+                    height: 38px;
+                    border-radius: 10px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    position: relative;
+                    flex-shrink: 0;
+
+                    i {
+                        font-size: 16px;
+                    }
+
+                    .plus-text {
+                        position: absolute;
+                        font-size: 7px;
+                        font-weight: 800;
+                        top: 17px;
+                        left: 17px;
+                    }
+
+                    &.best {
+                        background: #e6f9f0;
+                        color: #3dd598;
+                    }
+
+                    &.worst {
+                        background: #fff4e5;
+                        color: #fdb022;
+                    }
+                }
+
+                .score-info {
+                    display: flex;
+                    flex-direction: column;
+                    text-align: left;
+
+                    .exam-title {
+                        font-weight: 700;
+                        font-size: 13px;
+                        color: #1a2b4b;
+                        margin-bottom: 1px;
+                    }
+
+                    .score-type {
+                        font-size: 10px;
+                        color: #94a3b8;
+                        font-weight: 600;
+                    }
+                }
+
+                .score-value {
+                    font-weight: 700;
+                    font-size: 15px;
+                    margin-left: auto;
+
+                    &.best {
+                        color: #3dd598;
+                    }
+
+                    &.worst {
+                        color: #fdb022;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 1400px) {
+    .graphs-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .badges-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .exams-performance-card {
+        padding: 0 10px;
+
+        .card-header {
+            margin-bottom: 10px;
+
+            h2 {
+                margin: 0 0 3px 0;
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            .legend {
+                gap: 6px;
+                font-size: 8px;
+                flex-wrap: wrap;
+
+                .legend-item {
+                    gap: 3px;
+                }
+
+                .legend-color {
+                    width: 8px;
+                    height: 8px;
+                }
+            }
+        }
+
+        .graphs-row {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+
+            .graph-item {
+                .exam-bars {
+                    height: 60px;
+                    margin-bottom: 4px;
+                    padding: 6px;
+                    border-radius: 6px;
+
+                    .bar-container {
+                        gap: 3px;
+
+                        .bar {
+                            width: 8px;
+
+                            .marks-tooltip {
+                                padding: 2px 4px;
+                                font-size: 8px;
+                            }
+                        }
+                    }
+                }
+
+                .exam-label {
+                    font-size: 8px;
+                }
+            }
+        }
+
+        .badges-grid {
+            grid-template-columns: repeat(1, 1fr);
+            column-gap: 8px;
+            row-gap: 6px;
+
+            .badge-item {
+                .score-item {
+                    gap: 6px;
+                    padding: 3px 0;
+
+                    .icon-box {
+                        width: 28px;
+                        height: 28px;
+                        border-radius: 6px;
+                        min-width: 28px;
+
+                        i {
+                            font-size: 12px;
+                        }
+
+                        .plus-text {
+                            font-size: 5px;
+                            top: 13px;
+                            left: 13px;
+                        }
+                    }
+
+                    .score-info {
+                        .exam-title {
+                            font-size: 11px;
+                            margin-bottom: 0px;
+                        }
+
+                        .score-type {
+                            font-size: 8px;
+                        }
+                    }
+
+                    .score-value {
+                        font-size: 12px;
+                    }
+                }
+            }
+        }
+    }
+}

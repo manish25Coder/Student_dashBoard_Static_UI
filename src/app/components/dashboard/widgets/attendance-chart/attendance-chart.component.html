@@ -1,0 +1,10 @@
+<div class="h-full flex flex-column">
+    <div class="flex align-items-center justify-content-between mb-1">
+        <h5 class="m-0 text-sm font-bold text-xl">Attendance Graph</h5>
+        <!-- <div class="bg-blue-500 text-white" style="font-size: 10px; padding: 1px 6px; border-radius: 4px;">26 Days</div> -->
+    </div>
+    <div class="flex-1 relative overflow-hidden">
+        <p-chart type="line" [data]="data" [options]="options" [responsive]="true"
+            style="height: 100%; width: 100%;"></p-chart>
+    </div>
+</div>

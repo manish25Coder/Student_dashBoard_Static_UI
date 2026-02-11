@@ -1,0 +1,49 @@
+<div class="exams-performance-card h-full flex flex-column">
+    <div class="card-header">
+        <h2 class="text-xl">Exams Performance</h2>
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color max-marks"></div>
+                <span>Max. Marks</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color marks-obt"></div>
+                <span>Marks Obt.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="graphs-row mb-3">
+        <div class="graph-item" *ngFor="let exam of examList">
+            <div class="exam-bars">
+                <div class="bar-container">
+                    <div class="bar max-bar" [style.height.%]="exam.maxMarks">
+                        <span class="marks-tooltip">{{exam.maxMarks | number: '1.2-2'}}</span>
+                    </div>
+                    <div class="bar obt-bar" [style.height.%]="exam.marksObtained">
+                        <span class="marks-tooltip">{{exam.marksObtained | number: '1.2-2'}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="exam-label">{{exam.examName}}</div>
+        </div>
+    </div>
+
+    <div class="badges-grid flex-1">
+        <div class="badge-item" *ngFor="let exam of badgeList">
+            <div class="score-item">
+                <div class="icon-box" [ngClass]="isBest(exam) ? 'best' : 'worst'">
+                    <i class="pi pi-file"></i>
+                    <span class="plus-text">A+</span>
+                </div>
+                <div class="score-info">
+                    <span class="exam-title">{{exam.examName}}</span>
+                    <span class="score-type">{{isBest(exam) ? 'Best Score' : 'Worst Score'}}</span>
+                </div>
+                <div class="score-value" [ngClass]="isBest(exam) ? 'best' : 'worst'">
+                    {{exam.comparison | number: '1.2-2'}}%
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,154 @@
+/* Global Design Tokens - Premium Soft UI */
+:root {
+    --bg-main: #f7f9fc;
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+
+    /* Soft KPI Card Tokens */
+    --kpi-orange-bg: #fff7ed;
+    --kpi-orange-solid: #fb923c;
+    --kpi-green-bg: #f0fdf4;
+    --kpi-green-solid: #4ade80;
+    --kpi-pink-bg: #fdf2f8;
+    --kpi-pink-solid: #f472b6;
+    --kpi-blue-bg: #eff6ff;
+    --kpi-blue-solid: #60a5fa;
+
+    /* Breakpoint Variables */
+    --breakpoint-mobile: 320px;
+    --breakpoint-tablet: 768px;
+    --breakpoint-tablet-lg: 1024px;
+    --breakpoint-desktop: 1280px;
+}
+
+/* Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ==================== MOBILE (320px - 767px) ==================== */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100%;
+    background-color: #f7f9fc;
+    font-family: 'Inter', sans-serif;
+    color: #475569;
+    font-size: 13px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Box sizing */
+* {
+    box-sizing: border-box;
+    outline: none;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+.text-sm {
+    font-size: 0.75rem;
+}
+
+.text-xs {
+    font-size: 0.65rem;
+}
+
+/* Global Card Styling - Soft UI */
+.card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 0.85rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    height: 100%;
+    margin-bottom: 0;
+    transition: all 0.2s ease-in-out;
+    width: 100%;
+}
+
+.text-900 {
+    color: #1e293b !important;
+}
+
+.text-500 {
+    color: #94a3b8 !important;
+}
+
+/* Custom Status Badges */
+.status-badge {
+    padding: 0.15rem 0.75rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    display: inline-block;
+}
+
+.status-badge-pass {
+    background-color: #ecfdf5;
+    color: #26ff42cc;
+}
+
+.status-badge-fail {
+    background-color: #fef2f2;
+    color: #ef4444;
+}
+
+/* PrimeFlex Overrides for tighter layout */
+.p-3 {
+    padding: 0.5rem !important;
+}
+
+.p-4 {
+    padding: 0.5rem !important;
+}
+
+.mb-4 {
+    margin-bottom: 0.75rem !important;
+}
+
+.mb-3 {
+    margin-bottom: 0.5rem !important;
+}
+
+/* Remove bottom border from last row of tables */
+.no-border-last-row .p-datatable-tbody>tr:last-child>td {
+    border-bottom: none !important;
+}
+
+/* ==================== TABLET (768px - 1023px) ==================== */
+@media screen and (min-width: 768px) {
+    /* Card Styles */
+    .card {
+        padding: 1.25rem;
+    }
+
+    /* Spacing Overrides */
+    .p-3 {
+        padding: 0.75rem !important;
+    }
+
+    .p-4 {
+        padding: 1rem !important;
+    }
+}
+
+/* ==================== TABLET LARGE (1024px - 1279px) ==================== */
+@media screen and (min-width: 1024px) {
+    /* Spacing Overrides */
+    .p-4 {
+        padding: 2rem !important;
+    }
+}
+
+/* ==================== DESKTOP (1280px - 1439px) ==================== */
+@media screen and (min-width: 1280px) {
+    html,
+    body {
+        overflow-y: auto;
+    }
+}

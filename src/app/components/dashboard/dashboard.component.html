@@ -1,0 +1,46 @@
+<div class="layout-grid p-3 h-full">
+    <!-- Row 1: Summary & Attendance -->
+    <div class="grid row-1 m-0">
+        <div class="col-12 lg:col-7 xl:col-8 p-3">
+            <div class="card h-full flex flex-column">
+                <div class="text-900 font-bold text-xl mb-1">Akash’s Performance</div>
+                <div class="text-500 text-xs mb-3">Performance Summary</div>
+
+                <div class="grid flex-1">
+                    <div class="col-12 sm:col-6 lg:col-3 xl:col-3 p-2" *ngFor="let card of summaryCards">
+                        <app-stat-card [data]="card"></app-stat-card>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 lg:col-5 xl:col-4 p-3">
+            <div class="card">
+                <app-attendance-chart></app-attendance-chart>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 2: Charts -->
+    <div class="grid row-2 m-0">
+        <div class="col-12 lg:col-5 xl:col-4 p-3">
+            <div class="card">
+                <app-passing-average-chart></app-passing-average-chart>
+            </div>
+        </div>
+        <div class="col-12 lg:col-7 xl:col-8 p-3">
+            <div class="card">
+                <app-exam-performance-chart></app-exam-performance-chart>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 3: Table -->
+    <div class="grid row-3 m-0">
+        <div class="col-12 p-3 h-full">
+            <div class="card overflow-hidden">
+                <app-exam-results-table></app-exam-results-table>
+            </div>
+        </div>
+    </div>
+</div>

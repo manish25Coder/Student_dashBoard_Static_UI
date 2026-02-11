@@ -1,0 +1,15 @@
+<div class="stat-card p-4 border-round-2xl h-full flex flex-column justify-content-between transition-all transition-duration-300"
+    [ngStyle]="{'background-color': 'var(--kpi-' + data.colorClass + '-bg)'}">
+
+    <div class="flex align-items-center mb-4">
+        <div class="w-3rem h-3rem border-circle flex align-items-center justify-content-center shadow-1"
+            [ngStyle]="{'background-color': 'var(--kpi-' + data.colorClass + '-solid)'}">
+            <i [class]="data.icon + ' text-white text-xl'"></i>
+        </div>
+    </div>
+
+    <div class="flex flex-column gap-1">
+        <div class="text-900 font-bold text-xl">{{data.title}}</div>
+        <div class="text-700 font-medium text-sm">{{data.subtitle}}</div>
+    </div>
+</div>

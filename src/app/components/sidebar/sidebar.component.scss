@@ -1,0 +1,25 @@
+:host {
+    display: block;
+    width: 220px;
+    height: calc(100vh - 54px);
+    /* Subtract TopBar height */
+    position: sticky;
+    top: 54px;
+    /* Sticky below TopBar */
+    z-index: 10;
+}
+
+.active-menu {
+    background-color: var(--primary-color, #3B82F6) !important;
+    color: #ffffff !important;
+
+    i {
+        color: #ffffff !important;
+    }
+}
+
+/* Custom logo color to match image provided */
+.logo i {
+    color: #2D3E50;
+    /* Adjust as per logo brand color */
+}

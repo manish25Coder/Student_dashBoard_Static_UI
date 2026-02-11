@@ -1,0 +1,43 @@
+<div class="h-full flex flex-column overflow-hidden pb-2">
+    <div class="flex align-items-center justify-content-between mb-3 px-1 mt-1">
+        <h2 class="m-0 text-lg font-bold text-xl">Exams Results</h2>
+    </div>
+    <div class="flex-1 min-h-0">
+        <p-table [value]="results" styleClass="p-datatable-sm no-border-last-row" [tableStyle]="{'min-width': '100%'}"
+            responsiveLayout="scroll" [scrollable]="true" scrollHeight="flex">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width: 20%">Exam Name</th>
+                    <th style="width: 20%">Total Marks</th>
+                    <th style="width: 15%">Percentage</th>
+                    <th style="width: 15%">Status</th>
+                    <th style="width: 15%" class="text-center">View Report</th>
+                    <th style="width: 15%" class="text-center">Download Report</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-result>
+                <tr class="text-700">
+                    <td>
+                        <span class="exam-badge text-base">{{result.examName}}</span>
+                    </td>
+                    <td class="text-base font-medium text-600">
+                        {{result.totalMarks}}
+                    </td>
+                    <td>
+                        <span class="percentage-badge text-base">{{result.percentage}}</span>
+                    </td>
+                    <td>
+                        <span class="status-badge-custom text-base">
+                            {{result.status}}
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        <button pButton icon="pi pi-eye" class="btn-circle btn-view"></button>
+                    </td>
+                    <td class="text-center">
+                        <button pButton icon="pi pi-download" class="btn-circle btn-download"></button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>

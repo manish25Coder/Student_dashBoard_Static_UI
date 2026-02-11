@@ -1,0 +1,24 @@
+<div class="sidebar flex flex-column h-full p-4 pt-6 border-none shadow-none">
+
+    <ul class="list-none p-0 m-0 flex-1">
+        <li *ngFor="let item of menuItems" class="mb-2">
+            <a [routerLink]="item.route" routerLinkActive="active-menu"
+                class="flex align-items-center p-3 border-round-lg text-gray-600 hover:surface-100 transition-colors transition-duration-150 cursor-pointer no-underline">
+                <i [class]="item.icon" class="mr-3 text-lg"></i>
+                <span class="font-medium">{{item.label}}</span>
+            </a>
+        </li>
+    </ul>
+
+    <!-- <div class="mt-auto">
+        <ul class="list-none p-0 m-0">
+            <li *ngFor="let item of bottomItems" class="mb-2">
+                <a
+                    class="flex align-items-center p-3 border-round-lg text-gray-600 hover:surface-100 transition-colors transition-duration-150 cursor-pointer no-underline">
+                    <i [class]="item.icon" class="mr-3 text-lg"></i>
+                    <span class="font-medium">{{item.label}}</span>
+                </a>
+            </li>
+        </ul>
+    </div> -->
+</div>
