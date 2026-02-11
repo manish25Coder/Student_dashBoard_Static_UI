@@ -1,20 +1,31 @@
+:host {
+    --color-mint: #3dd598;
+    --color-orange: #fdb022;
+    --color-dark: #1a2b4b;
+    --color-gray: #475569;
+    --color-light-gray: #64748b;
+    --color-bg-light: #f8fbfb;
+    --color-badge-best: #e6f9f0;
+    --color-badge-worst: #fff4e5;
+    --color-dark-text: #1e293b;
+    --color-light-text: #94a3b8;
+}
+
 .exams-performance-card {
     .card-header {
         margin-bottom: 20px;
 
         h2 {
             margin: 0 0 6px 0;
-            font-size: 18px;
-            font-weight: 700;
-            color: #1a2b4b;
+            font: 700 18px inherit;
+            color: var(--color-dark);
         }
 
         .legend {
             display: flex;
             gap: 16px;
-            font-size: 11px;
-            font-weight: 600;
-            color: #475569;
+            font: 600 11px inherit;
+            color: var(--color-gray);
 
             .legend-item {
                 display: flex;
@@ -28,11 +39,11 @@
                 border-radius: 3px;
 
                 &.max-marks {
-                    background: #3dd598; // Mint green
+                    background: var(--color-mint);
                 }
 
                 &.marks-obt {
-                    background: #fdb022; // Orange
+                    background: var(--color-orange);
                 }
             }
         }
@@ -52,7 +63,7 @@
                 align-items: flex-end;
                 height: 85px;
                 margin-bottom: 8px;
-                background: #f8fbfb;
+                background: var(--color-bg-light);
                 border-radius: 12px;
                 padding: 10px;
 
@@ -70,11 +81,11 @@
                         cursor: pointer;
 
                         &.max-bar {
-                            background: #3dd598;
+                            background: var(--color-mint);
                         }
 
                         &.obt-bar {
-                            background: #fdb022;
+                            background: var(--color-orange);
                         }
 
                         &:hover {
@@ -93,11 +104,11 @@
                             bottom: 100%;
                             left: 50%;
                             transform: translateX(-50%) translateY(0);
-                            background: #1e293b;
+                            background: var(--color-dark-text);
                             color: white;
                             padding: 4px 8px;
                             border-radius: 4px;
-                            font-size: 10px;
+                            font: 10px monospace;
                             white-space: nowrap;
                             opacity: 0;
                             transition: all 0.2s ease;
@@ -110,9 +121,8 @@
                                 top: 100%;
                                 left: 50%;
                                 margin-left: -4px;
-                                border-width: 4px;
-                                border-style: solid;
-                                border-color: #1e293b transparent transparent transparent;
+                                border: 4px solid transparent;
+                                border-top-color: var(--color-dark-text);
                             }
                         }
                     }
@@ -120,9 +130,8 @@
             }
 
             .exam-label {
-                font-size: 11px;
-                color: #64748b;
-                font-weight: 600;
+                font: 600 11px inherit;
+                color: var(--color-light-gray);
             }
         }
     }
@@ -133,78 +142,68 @@
         column-gap: 20px;
         row-gap: 12px;
 
-        .badge-item {
-            .score-item {
+        .badge-item .score-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 0;
+
+            .icon-box {
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
                 display: flex;
                 align-items: center;
-                gap: 12px;
-                padding: 6px 0;
-                border-bottom: 1px solid transparent; // spacing
+                justify-content: center;
+                position: relative;
+                flex-shrink: 0;
+                font-size: 16px;
 
-                .icon-box {
-                    width: 38px;
-                    height: 38px;
-                    border-radius: 10px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    position: relative;
-                    flex-shrink: 0;
-
-                    i {
-                        font-size: 16px;
-                    }
-
-                    .plus-text {
-                        position: absolute;
-                        font-size: 7px;
-                        font-weight: 800;
-                        top: 17px;
-                        left: 17px;
-                    }
-
-                    &.best {
-                        background: #e6f9f0;
-                        color: #3dd598;
-                    }
-
-                    &.worst {
-                        background: #fff4e5;
-                        color: #fdb022;
-                    }
+                .plus-text {
+                    position: absolute;
+                    font: 800 7px monospace;
+                    top: 17px;
+                    left: 17px;
                 }
 
-                .score-info {
-                    display: flex;
-                    flex-direction: column;
-                    text-align: left;
-
-                    .exam-title {
-                        font-weight: 700;
-                        font-size: 13px;
-                        color: #1a2b4b;
-                        margin-bottom: 1px;
-                    }
-
-                    .score-type {
-                        font-size: 10px;
-                        color: #94a3b8;
-                        font-weight: 600;
-                    }
+                &.best {
+                    background: var(--color-badge-best);
+                    color: var(--color-mint);
                 }
 
-                .score-value {
-                    font-weight: 700;
-                    font-size: 15px;
-                    margin-left: auto;
+                &.worst {
+                    background: var(--color-badge-worst);
+                    color: var(--color-orange);
+                }
+            }
 
-                    &.best {
-                        color: #3dd598;
-                    }
+            .score-info {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
 
-                    &.worst {
-                        color: #fdb022;
-                    }
+                .exam-title {
+                    font: 700 13px inherit;
+                    color: var(--color-dark);
+                    margin-bottom: 1px;
+                }
+
+                .score-type {
+                    font: 600 10px inherit;
+                    color: var(--color-light-text);
+                }
+            }
+
+            .score-value {
+                font: 700 15px inherit;
+                margin-left: auto;
+
+                &.best {
+                    color: var(--color-mint);
+                }
+
+                &.worst {
+                    color: var(--color-orange);
                 }
             }
         }
@@ -212,12 +211,14 @@
 }
 
 @media (max-width: 1400px) {
-    .graphs-row {
-        grid-template-columns: repeat(3, 1fr);
-    }
+    .exams-performance-card {
+        .graphs-row {
+            grid-template-columns: repeat(3, 1fr);
+        }
 
-    .badges-grid {
-        grid-template-columns: repeat(2, 1fr);
+        .badges-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
     }
 }
 
@@ -230,8 +231,7 @@
 
             h2 {
                 margin: 0 0 3px 0;
-                font-size: 13px;
-                font-weight: 700;
+                font: 700 13px inherit;
             }
 
             .legend {
@@ -283,46 +283,41 @@
         }
 
         .badges-grid {
-            grid-template-columns: repeat(1, 1fr);
+            grid-template-columns: 1fr;
             column-gap: 8px;
             row-gap: 6px;
 
-            .badge-item {
-                .score-item {
-                    gap: 6px;
-                    padding: 3px 0;
+            .badge-item .score-item {
+                gap: 6px;
+                padding: 3px 0;
 
-                    .icon-box {
-                        width: 28px;
-                        height: 28px;
-                        border-radius: 6px;
-                        min-width: 28px;
+                .icon-box {
+                    width: 28px;
+                    height: 28px;
+                    border-radius: 6px;
+                    min-width: 28px;
+                    font-size: 12px;
 
-                        i {
-                            font-size: 12px;
-                        }
+                    .plus-text {
+                        font-size: 5px;
+                        top: 13px;
+                        left: 13px;
+                    }
+                }
 
-                        .plus-text {
-                            font-size: 5px;
-                            top: 13px;
-                            left: 13px;
-                        }
+                .score-info {
+                    .exam-title {
+                        font-size: 11px;
+                        margin-bottom: 0;
                     }
 
-                    .score-info {
-                        .exam-title {
-                            font-size: 11px;
-                            margin-bottom: 0px;
-                        }
-
-                        .score-type {
-                            font-size: 8px;
-                        }
+                    .score-type {
+                        font-size: 8px;
                     }
+                }
 
-                    .score-value {
-                        font-size: 12px;
-                    }
+                .score-value {
+                    font-size: 12px;
                 }
             }
         }
