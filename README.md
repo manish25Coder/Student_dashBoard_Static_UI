@@ -1,3 +1,6 @@
+## Preview
+<img width="1910" height="910" alt="image" src="https://github.com/user-attachments/assets/882012be-6f4f-4803-90b5-dce38bf52b12" />
+
 # StudentDashboard
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.3.
